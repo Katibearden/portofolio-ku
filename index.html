@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Interaktif</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #7e22ce;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.14), transparent 40%),
+                  radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.14), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 24px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .wrapper {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+
+    h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border);
+    }
+
+    /* Projects */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .project-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      max-width: 520px;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .span-8, .span-4, .span-6 { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="brand">PORTOFOLIO.DEV</div>
+      <button class="btn" id="themeToggle" type="button">Ganti Tema</button>
+    </header>
+
+    <section class="bento">
+      <div class="card span-8">
+        <span class="badge">Halo, Selamat Datang</span>
+        <h1>Saya <span id="namaUser">Nama Kamu</span></h1>
+        <p class="muted">Kreator muda yang suka bereksperimen dengan desain, kode interaktif, dan proyek kreatif.</p>
+        <div class="tags">
+          <span class="tag">Web Design</span>
+          <span class="tag">HTML &amp; CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Kreatif</span>
+        </div>
+      </div>
+
+      <div class="card span-4">
+        <span class="badge">Kontak Cepat</span>
+        <p class="muted" style="margin-bottom: 12px;">Klik tombol di bawah untuk menyalin email portofolio.</p>
+        <button class="btn active" id="copyEmailBtn" type="button" style="width: 100%;">Salin Email</button>
+        <p id="emailText" class="muted" style="font-size: 0.85rem; margin-top: 10px;">portofolio.kamu@contoh.com</p>
+      </div>
+
+      <div class="card span-6">
+        <span class="badge">Fokus Saat Ini</span>
+        <p>Membangun website portofolio interaktif pertama di GitHub Pages dan menyiapkan versi aplikasinya.</p>
+      </div>
+
+      <div class="card span-6">
+        <span class="badge">Fun Fact</span>
+        <p>Suka menggabungkan tampilan *clean* dengan detail animasi kecil yang bikin pengalaman klik makin seru.</p>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Karya &amp; Proyek</h2>
+      <div class="filters" id="filterBar">
+        <button class="btn active" data-filter="all" type="button">Semua</button>
+        <button class="btn" data-filter="web" type="button">Web</button>
+        <button class="btn" data-filter="desain" type="button">Desain</button>
+      </div>
+    </div>
+
+    <section class="projects-grid" id="projectsGrid"></section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle">Judul Proyek</h3>
+        <button class="btn" id="closeModal" type="button">Tutup</button>
+      </div>
+      <span class="badge" id="modalCategory">KATEGORI</span>
+      <p id="modalDesc" class="muted" style="margin-bottom: 16px;"></p>
+      <p id="modalDetail"></p>
+    </div>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        title: "Proyek 1: Landing Page Interaktif",
+        category: "web",
+        short: "Halaman web responsif dengan kartu modern dan transisi halus.",
+        detail: "Dibuat untuk berlatih struktur tata letak, warna kontras, dan interaktivitas dasar menggunakan JavaScript."
+      },
+      {
+        title: "Proyek 2: Poster & Identitas Visual",
+        category: "desain",
+        short: "Eksplorasi tipografi, komposisi warna, dan gaya visual modern.",
+        detail: "Fokus pada keseimbangan ruang kosong, keterbacaan teks, dan konsistensi gaya desain."
+      },
+      {
+        title: "Proyek 3: Mini App Catatan Ide",
+        category: "web",
+        short: "Prototipe aplikasi ringan untuk menyimpan ide proyek harian.",
+        detail: "Dirancang agar nyaman dibuka di layar lebar maupun layar ponsel."
+      }
+    ];
+
+    const grid = document.getElementById("projectsGrid");
+    const filterButtons = document.querySelectorAll("#filterBar .btn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalDetail = document.getElementById("modalDetail");
+
+    function renderProjects(filter = "all") {
+      grid.innerHTML = "";
+      const filtered = filter === "all"
+        ? projects
+        : projects.filter((p) => p.category === filter);
+
+      filtered.forEach((proj) => {
+        const card = document.createElement("article");
+        card.className = "card project-card";
+        card.innerHTML = `
+          <div>
+            <span class="badge">${proj.category}</span>
+            <h3>${proj.title}</h3>
+            <p class="muted" style="margin-top: 6px;">${proj.short}</p>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--accent); font-weight: 600;">Lihat detail →</span>
+        `;
+        card.addEventListener("click", () => {
+          modalTitle.textContent = proj.title;
+          modalCategory.textContent = proj.category.toUpperCase();
+          modalDesc.textContent = proj.short;
+          modalDetail.textContent = proj.detail;
+          modalBackdrop.classList.add("open");
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modalBackdrop.classList.remove("open");
+    });
+
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      const email = document.getElementById("emailText").textContent.trim();
+      const btn = document.getElementById("copyEmailBtn");
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.textContent = "Tersalin!";
+        setTimeout(() => { btn.textContent = "Salin Email"; }, 1800);
+      } catch {
+        btn.textContent = "Salin manual";
+      }
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
